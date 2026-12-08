@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EHSAAS – Your Life, Your Story</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Nastaliq+Urdu&display=swap">
+<style>
+:root{--bg:#F7F3EC;--fg:#17243A;--gold:#C69A5A;--sage:#91A995;--card:#ffffff99;--btn-bg:#17243A;--btn-fg:#F7F3EC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17243A;--fg:#F7F3EC;--card:#ffffff0d;--btn-bg:#C69A5A;--btn-fg:#17243A}}
+:root[data-theme="dark"]{--bg:#17243A;--fg:#F7F3EC;--card:#ffffff0d;--btn-bg:#C69A5A;--btn-fg:#17243A}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Poppins,sans-serif;line-height:1.6}
+[lang=ur] body{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid #C69A5A55;z-index:5}
+.bar{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.brand{font-size:1.3rem;font-weight:600}.brand span{color:var(--gold)}
+button,.pill{font:inherit;font-size:.85rem;background:none;color:inherit;border:1px solid #C69A5A88;border-radius:99px;padding:6px 14px;cursor:pointer}
+button:hover{background:#C69A5A22}
+nav{display:none;max-width:1100px;margin:auto;padding:0 16px 14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px}
+nav.open{display:grid}nav a{padding:8px 12px;border-radius:10px;color:inherit;text-decoration:none}nav a:hover{background:#C69A5A22}
+main{max-width:1100px;margin:auto;padding:0 16px}
+.hero{padding:72px 0 56px}
+.tag{color:var(--gold);margin:0}
+h1{font-weight:300;font-size:clamp(2rem,6vw,3.6rem);line-height:1.2;max-width:15em;margin:14px 0}
+.sub{max-width:34em;opacity:.8}
+.cta{display:inline-block;margin-top:24px;background:var(--btn-bg);color:var(--btn-fg);padding:12px 26px;border-radius:99px;border:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding-bottom:64px}
+.card{border:1px solid #C69A5A55;border-radius:18px;padding:24px;background:var(--card);color:inherit;text-decoration:none}
+.card:hover{border-color:var(--gold)}.card.s{background:#91A99540}
+.note{display:none;border:1px dashed var(--gold);border-radius:14px;padding:16px;margin-bottom:24px}
+#lo{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.auth{position:relative;display:flex;width:100%;max-width:780px;min-height:430px;background:#0F1B2E;color:#F7F3EC;border:1px solid #C69A5A;border-radius:6px;box-shadow:0 0 22px #C69A5A88,inset 0 0 22px #C69A5A33;overflow:hidden}
+.auth .fm{position:relative;z-index:2;flex:0 0 50%;padding:30px 36px;display:flex;flex-direction:column;justify-content:center}
+.auth h2{text-align:center;margin:0 0 8px;font-size:1.7rem;font-weight:600}
+.auth .pn{position:absolute;inset:0;background:linear-gradient(135deg,#C69A5A,#91A995);clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%);display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:30px 36px;text-align:right}
+[dir=rtl] .auth .pn{transform:scaleX(-1)}[dir=rtl] .auth .pn>*{transform:scaleX(-1)}
+.pn .w{width:42%;color:#17243A}.pn h3{margin:0;font-size:1.9rem;font-weight:600;line-height:1.15}.pn p{font-size:.85rem;margin:10px 0 0}
+.pn .by{position:absolute;right:16px;bottom:12px;font-size:.75rem;color:#17243A;font-weight:600;width:auto}
+.auth .f{margin-top:16px;border-bottom:1px solid #F7F3EC88}
+.auth .f input{width:100%;background:transparent;border:0;color:#F7F3EC;font:inherit;padding:8px 2px;outline:0}
+.auth .f:focus-within{border-color:#C69A5A}.auth ::placeholder{color:#F7F3ECaa}
+.auth .go{width:100%;margin-top:20px;background:#C69A5A;color:#17243A;border:0;padding:11px;font-weight:600;box-shadow:0 0 12px #C69A5A88}
+.auth .sw{text-align:center;font-size:.85rem;margin-top:14px}.auth .sw a{color:#C69A5A;cursor:pointer;font-weight:600}
+#le{min-height:1.3em;margin:10px 0 0;font-size:.8rem;color:#ff8a7a}#le.ok{color:#9be3b0}
+.dm{font-size:.7rem;opacity:.7;margin:10px 0 0;text-align:center}
+@media(max-width:640px){.auth{flex-direction:column}.auth .fm{flex:none;order:2;padding:24px}.auth .pn{position:relative;order:1;clip-path:none;align-items:center;text-align:center;padding:22px 16px 34px}.pn .w{width:100%}.pn .by{right:10px;bottom:8px}}
+footer{border-top:1px solid #C69A5A55;text-align:center;padding:24px 16px;font-size:.85rem;opacity:.85}
+@media (prefers-reduced-motion:no-preference){.hero{animation:r .8s ease both}@keyframes r{from{opacity:0;transform:translateY(14px)}}}
+#vw{padding:32px 0 64px;max-width:720px}.vh{font-weight:300;font-size:1.8rem;margin:12px 0}
+.mr{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mb.on{background:var(--gold);color:#17243A}
+#vw .in,#vw textarea{width:100%;margin:8px 0;padding:10px 14px;border-radius:12px;border:1px solid #C69A5A88;background:transparent;color:inherit;font:inherit}
+#vw textarea{min-height:140px}.go2{background:var(--btn-bg);color:var(--btn-fg);border:0;padding:10px 24px}
+.vm{color:#c0392b;min-height:1.3em;font-size:.85rem;margin:4px 0}
+.it{border:1px solid #C69A5A55;border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--card)}
+.it small{opacity:.7}.it p{white-space:pre-wrap;margin:6px 0;overflow-wrap:anywhere}.it .ac{display:flex;gap:8px;margin-top:8px}
+.emp{opacity:.75;border:1px dashed var(--gold);border-radius:14px;padding:16px}
+</style>
+</head>
+<body>
+<div id="lo"><div class="auth">
+ <div class="fm">
+  <h2 id="at"></h2>
+  <div id="s0">
+   <div class="f"><input id="un" type="email" placeholder="Email · ای میل" autocomplete="email"></div>
+   <div class="f"><input id="pw" type="password" placeholder="Password · پاس ورڈ" autocomplete="current-password"></div>
+  </div>
+  <div id="s1" hidden>
+   <div class="f"><input id="nm" placeholder="Full name · پورا نام" autocomplete="name"></div>
+   <div class="f"><input id="mb" type="tel" inputmode="tel" placeholder="Mobile number · موبائل نمبر" autocomplete="tel"></div>
+   <div class="f"><input id="em2" type="email" placeholder="Email · ای میل" autocomplete="email"></div>
+   <div class="f"><input id="un2" placeholder="Choose username · صارف نام" autocomplete="off"></div>
+   <div class="f"><input id="pw2" type="password" placeholder="Choose password (8+ chars) · پاس ورڈ" autocomplete="new-password"></div>
+  </div>
+  <div id="s2" hidden><div class="f"><input id="np" type="password" placeholder="New password (8+ chars) · نیا پاس ورڈ" autocomplete="new-password"></div></div>
+  <p id="le" role="alert"></p>
+  <button class="go pill" id="lb"></button>
+  <p class="sw" id="sw"></p>
+  <p class="dm">Your diary and feelings are private to your account.</p>
+ </div>
+ <div class="pn"><div class="w"><h3 id="wt"></h3><p id="wp"></p></div><div class="by">Created by Naveed Ahmed Siddiqui</div></div>
+</div></div>
+<header>
+ <div class="bar">
+  <div class="brand"><span id="b"></span>.</div>
+  <div style="display:flex;gap:8px">
+   <button id="lg"></button>
+   <button id="th" aria-label="Toggle theme">◐</button>
+   <button id="out" hidden>Logout</button>
+   <button id="mn" aria-expanded="false">☰</button>
+  </div>
+ </div>
+ <nav id="nv"></nav>
+</header>
+<main>
+ <section class="hero">
+  <p class="tag" id="tg"></p>
+  <h1 id="h"></h1>
+  <p class="sub" id="sb"></p>
+  <span class="cta pill" id="ct"></span>
+ </section>
+ <div class="note" id="nt"></div>
+ <div id="vw" hidden></div>
+ <section class="grid" id="gd"></section>
+</main>
+<footer id="ft"></footer>
+<script>window.EHSAAS_CONFIG={url:"https://qmaiaokwchtfxmyzrxbd.supabase.co",key:"sb_publishable_B25an90pHE2cWXx8Bdhsqg_edY62ZTo"};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+
+var P=[["My Feelings","میرے احساسات",0],["My Diary","میری ڈائری",1],["My Dreams","میرے خواب",2],["Inner Peace","سکونِ قلب",3],["Love & Relationships","محبت اور رشتے",4],["My Finance","میرا مالیات",5],["Self Growth","خود کی ترقی",6],["Zinda Alfaz","زندہ الفاظ",7],["My Memories","میری یادیں",8],["Daily Life","روزمرہ زندگی",9],["AI Companion","اے آئی ساتھی",10],["My Progress","میری پیش رفت",11]];
+var T={en:{b:"EHSAAS",tg:"Your Life, Your Story",h:"A quiet place for everything you feel.",sb:"Write, remember, plan and grow, privately, in Urdu or English.",ct:"Create your account",lg:"اردو",nt:"My Feelings and My Diary are live. Other sections come in later stages.",ft:"EHSAAS · Your Life, Your Story · Created by Naveed Ahmed Siddiqui"},
+ur:{b:"احساس",tg:"آپ کی زندگی، آپ کی کہانی",h:"آپ کے ہر احساس کے لیے ایک پرسکون جگہ۔",sb:"اردو یا انگریزی میں لکھیں، یاد رکھیں، منصوبہ بنائیں اور آگے بڑھیں، مکمل نجی طور پر۔",ct:"اکاؤنٹ بنائیں",lg:"English",nt:"میرے احساسات اور میری ڈائری چالو ہیں۔ باقی حصے اگلے مراحل میں آئیں گے۔",ft:"احساس · آپ کی زندگی، آپ کی کہانی · تخلیق: نوید احمد صدیقی"}};
+var lang="en",$=function(i){return document.getElementById(i)};
+var cur="x",sec=-1,sel=-1,ed="",tk=0,mode="in";
+var C=window.EHSAAS_CONFIG||{},ok=C.url&&C.key&&C.url.indexOf("PASTE")<0;
+var sb=ok?supabase.createClient(C.url,C.key):null;
+var M=[["😊","Happy","خوش"],["😢","Sad","اداس"],["😠","Angry","غصہ"],["😔","Lonely","تنہا"],["😌","Peaceful","پرسکون"],["😰","Anxious","پریشان"],["🙏","Grateful","شکر گزار"]];
+function L(a,b){return lang==="en"?a:b}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function dt(x){return new Date(x).toLocaleDateString(lang==="en"?"en-GB":"ur-PK",{day:"numeric",month:"short",year:"numeric"})}
+function err(){return L("Something went wrong. Please try again.","کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔")}
+function delBtn(fn){var b=el("button","",L("Delete","حذف"));b.onclick=function(){if(b.dataset.s){fn()}else{b.dataset.s="1";b.textContent=L("Tap again to delete","دوبارہ دبائیں");setTimeout(function(){b.dataset.s="";b.textContent=L("Delete","حذف")},3000)}};return b}
+function home(){sec=-1;tk++;$("vw").hidden=true;$("vw").innerHTML="";document.querySelector(".hero").style.display="";$("gd").style.display="";$("nt").style.display="block"}
+function show(n){sec=n;var t=++tk,v=$("vw");v.innerHTML="";v.hidden=false;document.querySelector(".hero").style.display="none";$("gd").style.display="none";$("nt").style.display="none";$("nv").classList.remove("open");
+ var bk=el("button","",L("← Back","← واپس"));bk.onclick=home;v.appendChild(bk);
+ if(n===0)feelings(v,t);else if(n===1)diary(v,t);else{v.appendChild(el("h2","vh",P[n][lang==="en"?0:1]));v.appendChild(el("p","emp",L("This section is coming in a later stage.","یہ حصہ اگلے مرحلے میں آئے گا۔")))}}
+async function feelings(v,t){v.appendChild(el("h2","vh",L("My Feelings","میرے احساسات")));
+ v.appendChild(el("p","",L("How do you feel today?","آج آپ کیسا محسوس کر رہے ہیں؟")));
+ var row=el("div","mr");M.forEach(function(m,k){var b=el("button","mb"+(sel===k?" on":""),m[0]+" "+L(m[1],m[2]));b.onclick=function(){sel=k;show(0)};row.appendChild(b)});v.appendChild(row);
+ var ni=el("input","in");ni.placeholder=L("Add a note (optional)","نوٹ لکھیں (اختیاری)");ni.maxLength=300;ni.dir="auto";v.appendChild(ni);
+ var me=el("p","vm");var sv=el("button","go2",L("Save feeling","احساس محفوظ کریں"));
+ sv.onclick=async function(){if(sel<0){me.textContent=L("Pick a mood first","پہلے موڈ چنیں");return}sv.disabled=true;var r=await sb.from("moods").insert({mood:sel,note:ni.value.trim()});sv.disabled=false;if(r.error){me.textContent=err();return}sel=-1;show(0)};
+ v.appendChild(sv);v.appendChild(me);
+ var r=await sb.from("moods").select("id,mood,note,created_at").order("created_at",{ascending:false}).limit(200);if(t!==tk)return;
+ if(r.error){me.textContent=err();return}var a=r.data;
+ if(!a.length){v.appendChild(el("p","emp",L("No feelings saved yet. Pick a mood above and save it.","ابھی کوئی احساس محفوظ نہیں۔ اوپر سے موڈ چنیں اور محفوظ کریں۔")));return}
+ var c={},wk=Date.now()-6048e5;a.forEach(function(x){if(new Date(x.created_at).getTime()>wk)c[x.mood]=(c[x.mood]||0)+1});
+ v.appendChild(el("p","",L("Last 7 days: ","پچھلے 7 دن: ")+Object.keys(c).map(function(k){return M[k][0]+" "+c[k]}).join("  ")));
+ a.forEach(function(x){var d=el("div","it");d.appendChild(el("b","",M[x.mood][0]+" "+L(M[x.mood][1],M[x.mood][2])));d.appendChild(el("small",""," · "+dt(x.created_at)));if(x.note){var q=el("p","",x.note);q.dir="auto";d.appendChild(q)}
+  var ac=el("div","ac");ac.appendChild(delBtn(async function(){await sb.from("moods").delete().eq("id",x.id);show(0)}));d.appendChild(ac);v.appendChild(d)})}
+async function diary(v,t){v.appendChild(el("h2","vh",L("My Diary","میری ڈائری")));
+ var r=await sb.from("diaries").select("id,title,body,created_at").order("created_at",{ascending:false}).limit(500);if(t!==tk)return;
+ var all=r.data||[],cu=all.filter(function(x){return x.id===ed})[0];
+ var ti=el("input","in");ti.placeholder=L("Title","عنوان");ti.maxLength=100;ti.dir="auto";ti.value=cu?cu.title:"";
+ var bo=el("textarea");bo.placeholder=L("Write here in Urdu or English...","یہاں اردو یا انگریزی میں لکھیں...");bo.maxLength=5000;bo.dir="auto";bo.value=cu?cu.body:"";
+ var me=el("p","vm");if(r.error)me.textContent=err();var sv=el("button","go2",cu?L("Update entry","اندراج اپڈیٹ کریں"):L("Save entry","اندراج محفوظ کریں"));
+ sv.onclick=async function(){var ti2=ti.value.trim(),b=bo.value.trim();if(!b){me.textContent=L("Write something first","پہلے کچھ لکھیں");return}sv.disabled=true;
+  var q=cu?await sb.from("diaries").update({title:ti2,body:b,updated_at:new Date().toISOString()}).eq("id",ed):await sb.from("diaries").insert({title:ti2,body:b});
+  sv.disabled=false;if(q.error){me.textContent=err();return}ed="";show(1)};
+ v.appendChild(ti);v.appendChild(bo);v.appendChild(sv);
+ if(cu){var cn=el("button","",L("Cancel","منسوخ"));cn.style.marginInlineStart="8px";cn.onclick=function(){ed="";show(1)};v.appendChild(cn)}
+ v.appendChild(me);
+ if(!all.length){v.appendChild(el("p","emp",L("Your diary is empty. Write your first entry above.","آپ کی ڈائری خالی ہے۔ اوپر پہلا اندراج لکھیں۔")));return}
+ var sb2=el("input","in");sb2.type="search";sb2.placeholder=L("Search entries","اندراجات تلاش کریں");v.appendChild(sb2);
+ var lst=el("div");v.appendChild(lst);
+ function draw(){lst.innerHTML="";var q=sb2.value.toLowerCase();all.filter(function(x){return(x.title+" "+x.body).toLowerCase().indexOf(q)>-1}).forEach(function(x){
+  var d=el("div","it");d.appendChild(el("b","",x.title||L("Untitled","بغیر عنوان")));d.appendChild(el("small",""," · "+dt(x.created_at)));var p=el("p","",x.body);p.dir="auto";d.appendChild(p);
+  var ac=el("div","ac");var eb=el("button","",L("Edit","ترمیم"));eb.onclick=function(){ed=x.id;show(1);window.scrollTo(0,0)};ac.appendChild(eb);
+  ac.appendChild(delBtn(async function(){await sb.from("diaries").delete().eq("id",x.id);show(1)}));d.appendChild(ac);lst.appendChild(d)});
+  if(!lst.children.length)lst.appendChild(el("p","emp",L("No matching entries.","کوئی اندراج نہیں ملا۔")))}
+ sb2.oninput=draw;draw()}
+function render(){var t=T[lang],i=lang==="en"?0:1,d=document.documentElement;
+ d.lang=lang;d.dir=lang==="ur"?"rtl":"ltr";
+ ["b","tg","h","sb","ct","lg","nt","ft"].forEach(function(k){$(k).textContent=t[k]});
+ $("nt").style.display="block";
+ $("nv").innerHTML=P.map(function(p){return '<a href="#" data-i="'+p[2]+'">'+p[i]+'</a>'}).join("");
+ $("gd").innerHTML=P.map(function(p,n){return '<a class="card'+(n%5===0?' s':'')+'" href="#" data-i="'+p[2]+'">'+p[i]+'</a>'}).join("");
+ document.querySelectorAll("[data-i]").forEach(function(a){a.onclick=function(e){e.preventDefault();show(+a.dataset.i)}});
+ if(sec>-1)show(sec)}
+$("lg").onclick=function(){lang=lang==="en"?"ur":"en";render()};
+$("th").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+$("mn").onclick=function(){var o=$("nv").classList.toggle("open");$("mn").setAttribute("aria-expanded",o)};
+function A(k){return{in:{t:"Login",b:"Login",w:"WELCOME BACK!",p:"Sign in to continue your story.",sw:'Don\'t have an account? <a id="g">Sign Up</a> · <a id="fp">Forgot password?</a>'},up:{t:"Sign Up",b:"Save & Create account",w:"WELCOME!",p:"Create your private EHSAAS account.",sw:'Already have an account? <a id="g">Login</a>'},rs:{t:"New password",b:"Save new password",w:"WELCOME BACK!",p:"Choose a new password.",sw:""}}[k]}
+function view(){var a=A(mode);$("at").textContent=a.t;$("lb").textContent=a.b;$("wt").textContent=a.w;$("wp").textContent=a.p;$("sw").innerHTML=a.sw;
+ $("s0").hidden=mode!=="in";$("s1").hidden=mode!=="up";$("s2").hidden=mode!=="rs";
+ if($("g"))$("g").onclick=function(){msg("");mode=mode==="in"?"up":"in";view()};
+ if($("fp"))$("fp").onclick=async function(){var e=$("un").value.trim();if(!e)return msg("Type your email above first");var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0]});msg(r.error?"Could not send reset email":"If this email has an account, a reset link was sent.",!r.error)}}
+function msg(t,g){$("le").textContent=t;$("le").className=g?"ok":""}
+async function doLogin(){var r=await sb.auth.signInWithPassword({email:$("un").value.trim(),password:$("pw").value});if(r.error)msg(r.error.message==="Email not confirmed"?"Please verify your email first (check your inbox).":"Wrong email or password");else $("pw").value=""}
+async function doSignup(){var n=$("nm").value.trim(),m=$("mb").value.replace(/[\s-]/g,""),u=$("un2").value.trim(),e=$("em2").value.trim(),p=$("pw2").value;
+ if(n.length<2)return msg("Enter your full name");
+ if(!/^\+?\d{10,14}$/.test(m))return msg("Enter a valid mobile number");
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return msg("Username: 3-20 letters, numbers or _");
+ if(!/^\S+@\S+\.\S+$/.test(e))return msg("Enter a valid email");
+ if(p.length<8)return msg("Password must be 8+ characters");
+ var r=await sb.auth.signUp({email:e,password:p,options:{data:{full_name:n,username:u,mobile:m},emailRedirectTo:location.href.split("#")[0]}});
+ if(r.error)return msg("Could not create account. Email or username may already be used.");
+ mode="in";view();$("un").value=e;$("pw2").value="";msg("Account created. Open the verification email we sent, then login.",true)}
+async function doReset(){var p=$("np").value;if(p.length<8)return msg("Password must be 8+ characters");var r=await sb.auth.updateUser({password:p});if(r.error)return msg("Could not change password");$("np").value="";mode="in";view();$("lo").style.display="none";msg("")}
+$("lb").onclick=function(){msg("");if(!sb)return msg("Setup missing: add Supabase URL and key in index.html");mode==="in"?doLogin():mode==="up"?doSignup():doReset()};
+$("lo").onkeydown=function(e){if(e.key==="Enter")$("lb").click()};
+$("out").onclick=function(){sb&&sb.auth.signOut()};
+if(sb){sb.auth.getSession().then(function(r){if(r.data.session){$("lo").style.display="none";$("out").hidden=false}});
+ sb.auth.onAuthStateChange(function(ev,s){if(ev==="PASSWORD_RECOVERY"){mode="rs";view();$("lo").style.display="flex";return}var on=!!s&&mode!=="rs";$("lo").style.display=on?"none":"flex";$("out").hidden=!s;if(!s)home()})}
+else{msg("Setup missing: add Supabase URL and key in index.html")}
+view();
+render();
+</script>
+</body>
+</html>
