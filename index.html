@@ -57,7 +57,9 @@ footer{border-top:1px solid #C69A5A55;text-align:center;padding:24px 16px;font-s
 .it{border:1px solid #C69A5A55;border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--card)}
 .it small{opacity:.7}.it p{white-space:pre-wrap;margin:6px 0;overflow-wrap:anywhere}.it .ac{display:flex;gap:8px;margin-top:8px}
 .emp{opacity:.75;border:1px dashed var(--gold);border-radius:14px;padding:16px}
-</style>
+.fl{text-align:center;padding:0 16px 28px;font-size:.85rem}.fl a,.dm a{color:var(--gold);cursor:pointer;margin:0 8px;text-decoration:underline}
+.dz{border:1px solid #c0392b;border-radius:14px;padding:16px;margin-top:24px}.dz button{border-color:#c0392b;color:#c0392b}
+.pd h3{margin:18px 0 4px;font-size:1.05rem}.pd p{margin:0;opacity:.85}</style>
 </head>
 <body>
 <div id="lo"><div class="auth">
@@ -78,7 +80,7 @@ footer{border-top:1px solid #C69A5A55;text-align:center;padding:24px 16px;font-s
   <p id="le" role="alert"></p>
   <button class="go pill" id="lb"></button>
   <p class="sw" id="sw"></p>
-  <p class="dm">Your diary and feelings are private to your account.</p>
+  <p class="dm">Your diary and feelings are private to your account.<br><a id="lp">Privacy Policy</a> · <a id="lt">Terms</a></p>
  </div>
  <div class="pn"><div class="w"><h3 id="wt"></h3><p id="wp"></p></div><div class="by">Created by Naveed Ahmed Siddiqui</div></div>
 </div></div>
@@ -106,6 +108,7 @@ footer{border-top:1px solid #C69A5A55;text-align:center;padding:24px 16px;font-s
  <section class="grid" id="gd"></section>
 </main>
 <footer id="ft"></footer>
+<div id="fl" class="fl"></div>
 <script>window.EHSAAS_CONFIG={url:"https://qmaiaokwchtfxmyzrxbd.supabase.co",key:"sb_publishable_B25an90pHE2cWXx8Bdhsqg_edY62ZTo"};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -169,10 +172,29 @@ function render(){var t=T[lang],i=lang==="en"?0:1,d=document.documentElement;
  $("nv").innerHTML=P.map(function(p){return '<a href="#" data-i="'+p[2]+'">'+p[i]+'</a>'}).join("");
  $("gd").innerHTML=P.map(function(p,n){return '<a class="card'+(n%5===0?' s':'')+'" href="#" data-i="'+p[2]+'">'+p[i]+'</a>'}).join("");
  document.querySelectorAll("[data-i]").forEach(function(a){a.onclick=function(e){e.preventDefault();show(+a.dataset.i)}});
- if(sec>-1)show(sec)}
+ if(sec>-1)show(sec);else if(sec===-2)doc(cvk);var f=$("fl");f.innerHTML="";[["privacy",L("Privacy Policy","رازداری کی پالیسی")],["terms",L("Terms","شرائط")],["account",L("My Account","میرا اکاؤنٹ")]].forEach(function(x){var a=el("a","",x[1]);a.onclick=function(){doc(x[0])};f.appendChild(a)})}
 $("lg").onclick=function(){lang=lang==="en"?"ur":"en";render()};
 $("th").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
 $("mn").onclick=function(){var o=$("nv").classList.toggle("open");$("mn").setAttribute("aria-expanded",o)};
+var authed=false,cvk="";
+var PV={privacy:[["Privacy Policy","رازداری کی پالیسی"],[["What we collect","ہم کیا جمع کرتے ہیں","Your name, mobile number, username and email, plus what you choose to save: feelings and diary entries.","آپ کا نام، موبائل نمبر، یوزر نیم اور ای میل، اور وہ جو آپ خود محفوظ کریں: احساسات اور ڈائری۔"],["How it is used","استعمال","Only to run your account and show you your own data. We do not sell your data and do not use it for advertising.","صرف آپ کا اکاؤنٹ چلانے اور آپ کو آپ کا اپنا ڈیٹا دکھانے کے لیے۔ ہم ڈیٹا بیچتے نہیں اور اشتہارات کے لیے استعمال نہیں کرتے۔"],["Who can see it","کون دیکھ سکتا ہے","Other users cannot see your data; the database enforces this. The site owner does not read diaries or feelings.","دوسرے صارفین آپ کا ڈیٹا نہیں دیکھ سکتے، ڈیٹابیس خود اسے روکتا ہے۔ سائٹ کا مالک ڈائری اور احساسات نہیں پڑھتا۔"],["Where it is stored","کہاں محفوظ ہے","On Supabase, a hosted database. Connections are encrypted. Deleted data may remain in provider backups for a limited time.","Supabase پر، جو ایک ہوسٹڈ ڈیٹابیس ہے۔ کنکشن انکرپٹڈ ہیں۔ حذف کیا ہوا ڈیٹا کچھ مدت تک فراہم کنندہ کے بیک اپ میں رہ سکتا ہے۔"],["Your control","آپ کا اختیار","In My Account you can export your data or permanently delete your account, which removes your profile, feelings and diary entries.","میرا اکاؤنٹ میں آپ اپنا ڈیٹا ایکسپورٹ کر سکتے ہیں یا اکاؤنٹ مستقل حذف کر سکتے ہیں، جس سے پروفائل، احساسات اور ڈائری مٹ جاتی ہے۔"],["Contact","رابطہ","Questions? Contact the site owner, Naveed Ahmed Siddiqui.","سوال ہوں تو سائٹ کے مالک نوید احمد صدیقی سے رابطہ کریں۔"]]],
+terms:[["Terms and Conditions","شرائط و ضوابط"],[["Use","استعمال","Use EHSAAS for personal, lawful purposes and keep your password private.","احساس کو ذاتی اور جائز مقصد کے لیے استعمال کریں اور اپنا پاس ورڈ خفیہ رکھیں۔"],["Not professional advice","پیشہ ورانہ مشورہ نہیں","EHSAAS is a personal journaling tool. It is not medical, psychological or financial advice and does not replace a doctor or therapist. If you are in crisis, contact local emergency services or someone you trust.","احساس ذاتی ڈائری کا ٹول ہے۔ یہ طبی، نفسیاتی یا مالی مشورہ نہیں اور ڈاکٹر یا تھراپسٹ کا متبادل نہیں۔ بحران میں ہوں تو ہنگامی خدمات یا کسی قابلِ اعتماد شخص سے رابطہ کریں۔"],["Service","سروس","The service is provided as is and may change or be unavailable. Keep your own copy of important entries using Export.","سروس جیسی ہے ویسی دی جاتی ہے اور بدل یا بند ہو سکتی ہے۔ اہم تحریروں کی اپنی کاپی ایکسپورٹ سے رکھیں۔"],["Your content","آپ کا مواد","You own what you write. Accounts that abuse the service may be suspended.","جو آپ لکھتے ہیں وہ آپ کا ہے۔ سروس کا غلط استعمال کرنے والے اکاؤنٹ معطل ہو سکتے ہیں۔"]]]};
+function doc(k){cvk=k;sec=-2;tk++;var v=$("vw"),i=lang==="en"?0:1;v.innerHTML="";v.hidden=false;document.querySelector(".hero").style.display="none";$("gd").style.display="none";$("nt").style.display="none";$("nv").classList.remove("open");if(!authed)$("lo").style.display="none";
+ var bk=el("button","",L("← Back","← واپس"));bk.onclick=function(){home();if(!authed)$("lo").style.display="flex"};v.appendChild(bk);
+ if(k==="account"){acct(v);return}
+ var d=PV[k];v.appendChild(el("h2","vh",d[0][i]));var w=el("div","pd");d[1].forEach(function(x){w.appendChild(el("h3","",x[i]));var p=el("p","",x[i+2]);p.dir="auto";w.appendChild(p)});v.appendChild(w)}
+async function acct(v){v.appendChild(el("h2","vh",L("My Account","میرا اکاؤنٹ")));
+ var u=await sb.auth.getUser();if(u.data&&u.data.user)v.appendChild(el("p","",u.data.user.email));
+ var me=el("p","vm");var ex=el("button","go2",L("Export my data","میرا ڈیٹا ایکسپورٹ کریں"));
+ ex.onclick=async function(){ex.disabled=true;var a=await sb.from("profiles").select("full_name,username,mobile,language,created_at"),b=await sb.from("moods").select("mood,note,created_at"),c=await sb.from("diaries").select("title,body,created_at,updated_at");ex.disabled=false;
+  if(a.error||b.error||c.error){me.textContent=err();return}
+  var o={exported_at:new Date().toISOString(),profile:a.data,feelings:b.data,diary:c.data},l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:"application/json"}));l.download="ehsaas-my-data.json";document.body.appendChild(l);l.click();l.remove();me.textContent=L("Your file was downloaded.","فائل ڈاؤن لوڈ ہو گئی۔")};
+ v.appendChild(ex);v.appendChild(me);
+ var z=el("div","dz");z.appendChild(el("b","",L("Delete my account","میرا اکاؤنٹ حذف کریں")));z.appendChild(el("p","",L("This permanently deletes your account, feelings and diary. It cannot be undone. Type DELETE to confirm.","یہ آپ کا اکاؤنٹ، احساسات اور ڈائری مستقل مٹا دے گا۔ واپس نہیں ہو سکے گا۔ تصدیق کے لیے DELETE لکھیں۔")));
+ var ci=el("input","in");ci.placeholder="DELETE";var zm=el("p","vm");var db=el("button","",L("Delete permanently","مستقل حذف کریں"));
+ db.onclick=async function(){if(ci.value.trim()!=="DELETE"){zm.textContent=L("Type DELETE first","پہلے DELETE لکھیں");return}db.disabled=true;var r=await sb.rpc("delete_my_account");if(r.error){db.disabled=false;zm.textContent=err();return}await sb.auth.signOut()};
+ z.appendChild(ci);z.appendChild(db);z.appendChild(zm);v.appendChild(z)}
+$("lp").onclick=function(){doc("privacy")};$("lt").onclick=function(){doc("terms")};
 function A(k){return{in:{t:"Login",b:"Login",w:"WELCOME BACK!",p:"Sign in to continue your story.",sw:'Don\'t have an account? <a id="g">Sign Up</a> · <a id="fp">Forgot password?</a>'},up:{t:"Sign Up",b:"Save & Create account",w:"WELCOME!",p:"Create your private EHSAAS account.",sw:'Already have an account? <a id="g">Login</a>'},rs:{t:"New password",b:"Save new password",w:"WELCOME BACK!",p:"Choose a new password.",sw:""}}[k]}
 function view(){var a=A(mode);$("at").textContent=a.t;$("lb").textContent=a.b;$("wt").textContent=a.w;$("wp").textContent=a.p;$("sw").innerHTML=a.sw;
  $("s0").hidden=mode!=="in";$("s1").hidden=mode!=="up";$("s2").hidden=mode!=="rs";
@@ -193,8 +215,8 @@ async function doReset(){var p=$("np").value;if(p.length<8)return msg("Password 
 $("lb").onclick=function(){msg("");if(!sb)return msg("Setup missing: add Supabase URL and key in index.html");mode==="in"?doLogin():mode==="up"?doSignup():doReset()};
 $("lo").onkeydown=function(e){if(e.key==="Enter")$("lb").click()};
 $("out").onclick=function(){sb&&sb.auth.signOut()};
-if(sb){sb.auth.getSession().then(function(r){if(r.data.session){$("lo").style.display="none";$("out").hidden=false}});
- sb.auth.onAuthStateChange(function(ev,s){if(ev==="PASSWORD_RECOVERY"){mode="rs";view();$("lo").style.display="flex";return}var on=!!s&&mode!=="rs";$("lo").style.display=on?"none":"flex";$("out").hidden=!s;if(!s)home()})}
+if(sb){sb.auth.getSession().then(function(r){if(r.data.session){authed=true;$("lo").style.display="none";$("out").hidden=false}});
+ sb.auth.onAuthStateChange(function(ev,s){if(ev==="PASSWORD_RECOVERY"){mode="rs";view();$("lo").style.display="flex";return}authed=!!s;var on=!!s&&mode!=="rs";$("lo").style.display=on?"none":"flex";$("out").hidden=!s;if(!s)home()})}
 else{msg("Setup missing: add Supabase URL and key in index.html")}
 view();
 render();
